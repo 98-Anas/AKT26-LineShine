@@ -5,8 +5,8 @@ sys.path.insert(0, "scripts")
 import answers as A
 from pathlib import Path
 
-NB = Path("notebooks/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb")
-nb = json.loads(Path("notebooks/original/L1_course_notebook_original.ipynb").read_text(encoding="utf-8"))
+NB = Path("week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb")
+nb = json.loads(Path("week1-data-preprocessing/original/L1_course_notebook_original.ipynb").read_text(encoding="utf-8"))
 cells = nb["cells"]
 
 
