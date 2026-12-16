@@ -5,8 +5,8 @@
 | **Course** | AI Track, Lecture 1: Data Quality & Preprocessing (Dr. Rafik Borji) |
 | **Due** | Sat, Oct 10 2026, 2:59 PM, Cairo time (Oct 9, 11:59 PM Anywhere-on-Earth) |
 | **Points** | 100 + 10 bonus |
-| **Our notebook** | [notebooks/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb](../notebooks/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb) |
-| **Official brief** | [sessions/Session 1/Assignment1/](../sessions/Session%201/Assignment1/) |
+| **Our notebook** | [week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb](../week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb) |
+| **Official brief** | [sessions/session-1-data-preprocessing/Assignment1/](../sessions/session-1-data-preprocessing/Assignment1/) |
 
 **Contents:** [1. The task](#1-the-task) · [2. Requirements](#2-requirements) · [3. Our solution](#3-our-solution) · [4. Results](#4-results) · [5. Learning outcomes](#5-learning-outcomes) · [6. Glossary](#6-glossary)
 
