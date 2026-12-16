@@ -4,3 +4,12 @@ data/*.csv.gz
 .ipynb_checkpoints/
 __pycache__/
 .venv/
+
+# Week 4 CUDA build outputs
+week4-cuda-kernels/3-ger/ger
+week4-cuda-kernels/4-gemm/gemm
+*.o
+*.cubin
+
+# Julia
+week3-cholesky-julia/Manifest.toml
