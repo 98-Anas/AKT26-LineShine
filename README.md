@@ -34,7 +34,14 @@ Each study guide explains the task, the ideas behind it in plain language, our s
 
 Session 5 (quantum computing for HPC) had no homework.
 
-**Week 1 result:** our cleaning cut the virtual sensor's test-year error by **5.8%**, and all 12 stations improved. [Read how →](docs/assignment-1.md)
+### Results at a glance
+
+| Week | Headline result |
+|---|---|
+| 1 | Cleaning cut the virtual sensor's test-year error (RMSE) by **5.8%**, from 36.86 to 34.70 µg/m³, and all 12 stations improved |
+| 2 | ExtraTrees virtual sensor: test RMSE **37.6 µg/m³**, R² 0.79; the alert model catches **94%** of unhealthy hours |
+| 3 | From **0.31 to 108.6 GFlop/s** at N = 1024 (naive loops to tiled BLAS); all 38 checks pass, 42 of 42 automatic points |
+| 4 | Both kernels pass on a Tesla T4; our batched GEMM is **3.9×** faster than cuBLAS at n = 8, our GER 1.12× at 4000 × 2000 |
 
 ## Get started
 
