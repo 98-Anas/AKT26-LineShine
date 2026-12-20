@@ -186,11 +186,33 @@ Every `cudaMalloc` has a matching `cudaFree`, every event a `cudaEventDestroy`, 
 
 ## 6. Results
 
-**What was checked here:** both programs compile with no warnings for the T4 (sm_75) and the A100 (sm_80), using clang 18 with NVIDIA's `ptxas` 12.9, and link against cuBLAS. The GEMM kernel uses 22 registers and 8 KB of shared memory per block, with no register spills.
+**What was checked before the GPU run:** both programs compile with no warnings for the T4 (sm_75) and the A100 (sm_80), using clang 18 with NVIDIA's `ptxas` 12.9, and link against cuBLAS. The GEMM kernel uses 22 registers and 8 KB of shared memory per block, with no register spills.
 
-**What could not be done here:** the machine used to prepare this repository has no NVIDIA GPU, so the programs have not been run yet and there are no measured times. To run them, open the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb), choose a T4 GPU and run all cells; then copy the timings into the table in [week4-cuda-kernels/README.md](../week4-cuda-kernels/README.md#results).
+**What was measured:** on Dec 20, 2026 both programs ran on a Tesla T4 GPU in Google Colab (compute capability 7.5, CUDA 13.0), using the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb). Every run printed `TEST PASS`: our results agree with the CPU reference to a relative error of about 10⁻⁸, the same as cuBLAS. The full output is in [results_colab_t4.md](../week4-cuda-kernels/results_colab_t4.md).
 
-**What to expect,** from the intensity estimates above: both kernels should be limited by memory bandwidth, and both should land close to cuBLAS, because a memory-bound kernel that moves each byte once and coalesces its accesses leaves cuBLAS little room to do better.
+### GER
+
+| Size | Ours (µs) | cuBLAS (µs) | Ours, GFLOP/s | Speed-up |
+|---|---|---|---|---|
+| 4000 × 2000 | 272.2 | 303.6 | 58.8 | 1.12× |
+| 8000 × 8000 | 2253.1 | 2288.2 | 56.8 | 1.02× |
+
+**Reading it.** At 4000 × 2000, A holds 8 million floats (32 MB). Reading and writing it once moves 64 MB, and 64 MB ÷ 272 µs ≈ **235 GB/s**, about three quarters of the T4's 320 GB/s peak bandwidth. At 8000 × 8000 it is 512 MB in 2253 µs, ≈ 227 GB/s. The GFLOP/s barely change with size and both versions are within about 10% of each other, exactly what section 3 predicted for a memory-bound kernel: once every byte moves once and the accesses are coalesced, there is nothing left for cuBLAS to win.
+
+### Batched GEMM
+
+| n | batch | Ours (µs) | cuBLAS (µs) | Ours, GFLOP/s | cuBLAS, GFLOP/s | Speed-up |
+|---|---|---|---|---|---|---|
+| 8 | 1000 | 9.3 | 36.1 | 110.1 | 28.3 | 3.89× |
+| 16 | 1000 | 23.0 | 49.0 | 356.3 | 167.2 | 2.13× |
+| 32 | 1000 | 194.8 | 153.4 | 336.4 | 427.3 | 0.79× |
+| 32 | 10000 | 1386.2 | 998.2 | 472.8 | 656.6 | 0.72× |
+
+**Reading it.**
+
+- **Small matrices (n = 8, 16): ours is 2–4× faster.** One block per matrix with one thread per output keeps every thread busy and every load coalesced. cuBLAS's batched routine is written for every size and shape; for 8 × 8 matrices its fixed costs dominate.
+- **n = 32: cuBLAS is about 1.3–1.4× faster.** This is where the prediction in section 4 was too simple. With 10,000 matrices our kernel moves 3 · 32² · 4 bytes × 10,000 ≈ 123 MB in 1386 µs, only **about 89 GB/s**, far below the 320 GB/s limit, so memory bandwidth is *not* what limits it. The time goes into the inner loop: every multiply-add reads two values from shared memory, and a 32 × 32 block has 1024 threads, the most an SM can hold at once, so the hardware has few other warps to switch to while it waits. cuBLAS's kernel uses **register tiling**: each thread computes a small block of outputs and keeps the values it reuses in registers, so it needs far fewer shared-memory reads per multiply-add.
+- **The lesson:** the roofline gives an upper bound, not a prediction. A kernel can sit well below *both* roofs when something inside the SM, here shared-memory traffic and occupancy, is the real limit. The next step for our kernel would be register tiling, with each thread computing 2 × 2 or 4 × 4 outputs.
 
 ---
 
@@ -226,9 +248,9 @@ ceil(4000 / 32) = 125 blocks. 125 × 32 = 4000, so none; with m = 4001 there wou
 In GEMM each input element is used by n threads, so loading it once into shared memory saves n − 1 global reads. In GER each element of A is used by exactly one thread, so there is nothing to reuse.
 </details>
 
-<details><summary>4. Both kernels are memory-bound. What does that tell you about trying to make the arithmetic faster?</summary>
+<details><summary>4. GER runs at about 235 GB/s on a T4, but batched GEMM at n = 32 only moves about 89 GB/s. Which one would benefit from faster arithmetic, and why?</summary>
 
-It won't help: the time is set by bytes moved, not flops. The useful optimisations are moving each byte once and keeping accesses coalesced.
+Neither would gain from faster arithmetic as such. GER is already close to the memory limit, so only moving fewer bytes could help. The n = 32 GEMM is far below both the memory and the compute limits, so something inside the SM limits it (shared-memory reads per multiply-add and low occupancy); register tiling, where each thread computes several outputs, is the fix.
 </details>
 
 <details><summary>5. What would go wrong if one thread skipped the <code>__syncthreads()</code>?</summary>

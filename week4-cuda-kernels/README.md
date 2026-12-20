@@ -55,15 +55,26 @@ make            # or: make sm=75
 ## What was checked
 
 - Both programs compile with no warnings. The GPU code was compiled for sm_75 (T4) and sm_80 (A100) with clang 18 and NVIDIA's `ptxas` 12.9, and the host code was compiled and linked against cuBLAS. The GEMM kernel uses 22 registers and 8 KB of shared memory per block, with no register spills.
-- **Not run:** the machine used to prepare this repository has no NVIDIA GPU, so there are no measured times, GFLOP/s or `TEST PASS` lines here yet. Run the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb) and paste the output below.
+- **Run on a GPU:** on Dec 20, 2026 both programs ran with the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb) on a Tesla T4 (compute capability 7.5, CUDA 13.0, built with `make sm=75`). **Every run printed `TEST PASS`.** The full output is in [results_colab_t4.md](results_colab_t4.md).
 
 ## Results
 
-| Program | GPU | Our time (µs) | cuBLAS time (µs) | Result |
-|---|---|---|---|---|
-| `./ger` (4000 × 2000) | to be measured | | | |
-| `./gemm 16 1000` | to be measured | | | |
-| `./gemm 32 1000` | to be measured | | | |
+Tesla T4 on Google Colab, FP32, column-major, average of 100 repeats after a warm-up. Speed-up = cuBLAS time ÷ our time, so above 1 means our kernel is faster.
+
+| Program | Our time (µs) | Our GFLOP/s | cuBLAS time (µs) | cuBLAS GFLOP/s | Speed-up | Result |
+|---|---|---|---|---|---|---|
+| `./ger` (4000 × 2000) | 272.2 | 58.8 | 303.6 | 52.7 | 1.12× | TEST PASS |
+| `./ger 8000 8000` | 2253.1 | 56.8 | 2288.2 | 55.9 | 1.02× | TEST PASS |
+| `./gemm 8 1000` | 9.3 | 110.1 | 36.1 | 28.3 | 3.89× | TEST PASS |
+| `./gemm 16 1000` | 23.0 | 356.3 | 49.0 | 167.2 | 2.13× | TEST PASS |
+| `./gemm 32 1000` | 194.8 | 336.4 | 153.4 | 427.3 | 0.79× | TEST PASS |
+| `./gemm 32 10000` | 1386.2 | 472.8 | 998.2 | 656.6 | 0.72× | TEST PASS |
+
+**How to read it:**
+
+- **GER is memory-bound, and both versions sit near the memory limit.** At 4000 × 2000 our kernel moves 64 MB (A read and written once) in 272 µs, about 235 GB/s, roughly three quarters of the T4's 320 GB/s. cuBLAS can't move bytes faster, so the two stay within about 10% of each other.
+- **Batched GEMM: our kernel wins for small matrices, cuBLAS for n = 32.** At n = 8 and 16, one block per matrix keeps every thread busy with almost no overhead, while cuBLAS's general-purpose batched kernel wastes work on such tiny matrices. At n = 32 the matrices are big enough for cuBLAS's tuned kernel to pay off: each of its threads computes several outputs from values held in registers, while each of ours computes one output and reads two shared-memory values per multiply-add. Our n = 32 kernel moves only about 89 GB/s, far below the memory limit, so its time goes into those shared-memory reads, not into memory traffic.
+- The full explanation, with the bandwidth arithmetic, is in the [study guide](../docs/assignment-4.md#6-results).
 
 ## Study guide
 

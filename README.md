@@ -28,7 +28,7 @@
 | 1 | **Air-Quality Data Challenge**: clean messy sensor data, build a virtual PM2.5 sensor | AI | Sat, Oct 10 2026, 2:59 PM | [week1-data-preprocessing/](week1-data-preprocessing/) | [assignment-1.md](docs/assignment-1.md) | ✅ Done |
 | 2 | **AI Methods Shoot-out**: leaderboard, tuning, alert, clustering, neural nets, model card | AI | Sat, Oct 17 2026, 2:59 PM | [week2-ai-methods/](week2-ai-methods/) | [assignment-2.md](docs/assignment-2.md) | ✅ Done, trained on raw data ([why](week2-ai-methods/README.md#known-gap)) |
 | 3 | **Cholesky Speed Run** in Julia: threads, tiling, precision, BLAS, roofline | HPC | Sun, Oct 25 2026, 2:59 PM | [week3-cholesky-julia/](week3-cholesky-julia/) | [assignment-3.md](docs/assignment-3.md) | ✅ Done, executed in full |
-| 4 | **CUDA: From Zero to Hero**: GER kernel and batched GEMM vs cuBLAS | HPC | Sat, Oct 31 2026, 1:59 PM | [week4-cuda-kernels/](week4-cuda-kernels/) | [assignment-4.md](docs/assignment-4.md) | ✅ Code done; run it on a free GPU with the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb) |
+| 4 | **CUDA: From Zero to Hero**: GER kernel and batched GEMM vs cuBLAS | HPC | Sat, Oct 31 2026, 1:59 PM | [week4-cuda-kernels/](week4-cuda-kernels/) | [assignment-4.md](docs/assignment-4.md) | ✅ Done, run on a Colab T4 GPU: all tests pass ([results](week4-cuda-kernels/README.md#results)) |
 
 Each study guide explains the task, the ideas behind it in plain language, our solution step by step, the results and how to read them, common mistakes, self-check questions with answers, a glossary and further reading. They are written for undergraduate students studying the material.
 
