@@ -1,0 +1,48 @@
+name: Run Week 3 notebook
+
+on:
+  push:
+    branches: [week3-run]
+    paths: ['week3-cholesky-julia/**', '.github/workflows/week3-notebook.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - uses: julia-actions/cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Jupyter
+        run: pip install --quiet jupyter nbconvert nbclient
+      - name: Install IJulia, Plots and a multi-threaded kernel
+        run: |
+          julia -e 'using Pkg; Pkg.add(["IJulia", "Plots"]); using IJulia; installkernel("Julia threads", env = Dict("JULIA_NUM_THREADS" => "auto", "GKSwstype" => "100"))'
+          jupyter kernelspec list
+          lscpu | head -20
+      - name: Execute the notebook
+        working-directory: week3-cholesky-julia
+        env:
+          CHOL_QUICK: ${{ contains(github.event.head_commit.message, '[quick]') && '1' || '0' }}
+        run: |
+          KERNEL=$(jupyter kernelspec list --json | python -c "import json,sys; print(next(k for k in json.load(sys.stdin)['kernelspecs'] if k.startswith('julia-threads')))")
+          echo "kernel: $KERNEL, CHOL_QUICK=$CHOL_QUICK"
+          jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 \
+            --ExecutePreprocessor.kernel_name="$KERNEL" L2_Cholesky_Performance_Julia_Notebook_LineShine.ipynb
+          ls -la
+      - name: Save the executed notebook and results to the branch
+        if: always()
+        run: |
+          git config user.name "Anas Ayman Elgallad"
+          git config user.email "68278674+98-Anas@users.noreply.github.com"
+          git add week3-cholesky-julia/
+          git commit -m "Executed Week 3 notebook (CHOL_QUICK=${CHOL_QUICK:-0}) [skip ci]" || echo "nothing to commit"
+          git push
