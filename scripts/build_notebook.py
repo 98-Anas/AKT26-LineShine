@@ -451,7 +451,7 @@ B += [md(A.SUMMARY)]
 B += [md("## Submission check"), code(r'''
 import os, glob
 NB_NAME = f"L1_Air_Quality_Data_Preprocessing_Notebook_{TEAM_NAME}.ipynb"
-nb_files = glob.glob(NB_NAME) + glob.glob(f"notebooks/{NB_NAME}")  # works from notebooks/ or the repo root
+nb_files = glob.glob(NB_NAME) + glob.glob(f"week1-data-preprocessing/{NB_NAME}")  # works from the week folder or the repo root
 checks = {
     "TEAM_ID is the official ID": TEAM_ID == 1065,
     "TEAM_NAME uses letters, digits, hyphens": bool(__import__("re").fullmatch(r"[A-Za-z0-9-]+", TEAM_NAME)),

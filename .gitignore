@@ -1,15 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Files the notebooks recreate when you run them
+# (the raw dataset in data/raw/ is kept on purpose)
 data/*.csv
 data/*.csv.gz
 *.csv.gz
-.ipynb_checkpoints/
-__pycache__/
-.venv/
+*.joblib
+*.pkl
 
-# Week 4 CUDA build outputs
+# Julia (Week 3)
+Manifest.toml
+
+# CUDA builds (Week 4)
 week4-cuda-kernels/3-ger/ger
 week4-cuda-kernels/4-gemm/gemm
 *.o
 *.cubin
+*.ptx
+*.fatbin
 
-# Julia
-week3-cholesky-julia/Manifest.toml
+# Excel lock files
+~$*.xlsx
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
