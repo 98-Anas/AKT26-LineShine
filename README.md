@@ -23,12 +23,14 @@
 
 ## Homework
 
-| Week | Homework | Track | Due (Cairo time) | Solution | Status |
-|---|---|---|---|---|---|
-| 1 | **Air-Quality Data Challenge**: clean messy sensor data, build a virtual PM2.5 sensor | AI | Sat, Oct 10 2026, 2:59 PM | [week1-data-preprocessing/](week1-data-preprocessing/) · [write-up](docs/assignment-1.md) | ✅ Done |
-| 2 | **AI Methods Shoot-out**: leaderboard, tuning, alert, clustering, neural nets, model card | AI | Sat, Oct 17 2026, 2:59 PM | [week2-ai-methods/](week2-ai-methods/) · [write-up](docs/assignment-2.md) | ✅ Done, trained on raw data ([why](week2-ai-methods/README.md#known-gap)) |
-| 3 | **Cholesky Speed Run** in Julia: threads, tiling, precision, BLAS, roofline | HPC | Sun, Oct 25 2026, 2:59 PM | [week3-cholesky-julia/](week3-cholesky-julia/) | ⏳ Needs the course notebook |
-| 4 | **CUDA: From Zero to Hero**: GER kernel and batched GEMM vs cuBLAS | HPC | Sat, Oct 31 2026, 1:59 PM | [week4-cuda-kernels/](week4-cuda-kernels/) | ✅ Code done, compile-checked; GPU timings to measure |
+| Week | Homework | Track | Due (Cairo time) | Solution | Study guide | Status |
+|---|---|---|---|---|---|---|
+| 1 | **Air-Quality Data Challenge**: clean messy sensor data, build a virtual PM2.5 sensor | AI | Sat, Oct 10 2026, 2:59 PM | [week1-data-preprocessing/](week1-data-preprocessing/) | [assignment-1.md](docs/assignment-1.md) | ✅ Done |
+| 2 | **AI Methods Shoot-out**: leaderboard, tuning, alert, clustering, neural nets, model card | AI | Sat, Oct 17 2026, 2:59 PM | [week2-ai-methods/](week2-ai-methods/) | [assignment-2.md](docs/assignment-2.md) | ✅ Done, trained on raw data ([why](week2-ai-methods/README.md#known-gap)) |
+| 3 | **Cholesky Speed Run** in Julia: threads, tiling, precision, BLAS, roofline | HPC | Sun, Oct 25 2026, 2:59 PM | [week3-cholesky-julia/](week3-cholesky-julia/) | [assignment-3.md](docs/assignment-3.md) | ✅ Done, executed in full |
+| 4 | **CUDA: From Zero to Hero**: GER kernel and batched GEMM vs cuBLAS | HPC | Sat, Oct 31 2026, 1:59 PM | [week4-cuda-kernels/](week4-cuda-kernels/) | [assignment-4.md](docs/assignment-4.md) | ✅ Code done; run it on a free GPU with the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb) |
+
+Each study guide explains the task, the ideas behind it in plain language, our solution step by step, the results and how to read them, common mistakes, self-check questions with answers, a glossary and further reading. They are written for undergraduate students studying the material.
 
 Session 5 (quantum computing for HPC) had no homework.
 
@@ -59,9 +61,9 @@ Each week has its own extra needs, listed in its README:
 |---|---|
 | [`week1-data-preprocessing/`](week1-data-preprocessing/) | Week 1 notebook, the original it was built from, and a README |
 | [`week2-ai-methods/`](week2-ai-methods/) | Week 2 notebook and README |
-| [`week3-cholesky-julia/`](week3-cholesky-julia/) | Week 3 brief, setup and (to come) the notebook |
-| [`week4-cuda-kernels/`](week4-cuda-kernels/) | Week 4 CUDA programs `3-ger` and `4-gemm`, with makefiles |
-| [`docs/`](docs/) | Write-ups per assignment, the [session and homework index](docs/sessions-and-links.md) and [learning resources](docs/learning-resources.md) |
+| [`week3-cholesky-julia/`](week3-cholesky-julia/) | Week 3 Julia notebook (executed), its results JSON and benchmark CSV, and a README |
+| [`week4-cuda-kernels/`](week4-cuda-kernels/) | Week 4 CUDA programs `3-ger` and `4-gemm`, with makefiles and a Colab notebook to run them |
+| [`docs/`](docs/) | A study guide per assignment (`assignment-1.md` … `assignment-4.md`), the [session and homework index](docs/sessions-and-links.md) and [learning resources](docs/learning-resources.md) |
 | [`sessions/`](sessions/) | Session 1 brief and notes from the organisers |
 | [`data/raw/`](data/raw/) | The Beijing air-quality dataset (12 station files) |
 | [`scripts/`](scripts/) | Scripts that build the Week 1 notebook and the tracker |
@@ -75,7 +77,7 @@ Each week has its own extra needs, listed in its README:
 
 | I want to… | Go here |
 |---|---|
-| Study a session and its homework | [Sessions and homework index](docs/sessions-and-links.md) |
+| Study a session and its homework | [Sessions and homework index](docs/sessions-and-links.md), then the study guide for that week |
 | Learn the topics behind the assignments | [Learning resources](docs/learning-resources.md) |
 | Open the course files | [Google Drive](https://drive.google.com/drive/folders/1HY9vywZwunEfJGD7Fqc2uyYcJVlhcVpW?usp=sharing) |
 | Track tasks and progress | [tracker/](tracker/) or our [Notion dashboard](https://functional-soapwort-2ac.notion.site/HPC-Competition-3e8ecac9147480f5b17bf11edbfe09c5) |

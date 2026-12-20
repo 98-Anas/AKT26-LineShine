@@ -35,6 +35,10 @@ The starter code is the organisers' public repository [abdelfattah83/akt26_gpu_d
 
 ## How to run
 
+**Easiest:** [open the Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb), choose **Runtime → Change runtime type → T4 GPU** and run all cells. It clones this repository, compiles both programs for the GPU it gets and runs them. The notebook is [run_on_colab.ipynb](run_on_colab.ipynb).
+
+**On your own machine:**
+
 You need an NVIDIA GPU with the CUDA toolkit (`nvcc` and cuBLAS). Google Colab with a T4 GPU works.
 
 ```bash
@@ -47,12 +51,11 @@ make            # or: make sm=75
 ./gemm          # defaults: n=16, batch=1000; or ./gemm N BATCH  (N from 1 to 32)
 ```
 
-On Colab, start the notebook with **Runtime → Change runtime type → T4 GPU**, then run the same commands with `!` in front, after `!git clone` of this repository.
 
 ## What was checked
 
 - Both programs compile with no warnings. The GPU code was compiled for sm_75 (T4) and sm_80 (A100) with clang 18 and NVIDIA's `ptxas` 12.9, and the host code was compiled and linked against cuBLAS. The GEMM kernel uses 22 registers and 8 KB of shared memory per block, with no register spills.
-- **Not run:** the machine used for this clean-up has no GPU, so there are no measured times, GFLOP/s or `TEST PASS` lines here yet. Run both programs on a GPU and paste the output below.
+- **Not run:** the machine used to prepare this repository has no NVIDIA GPU, so there are no measured times, GFLOP/s or `TEST PASS` lines here yet. Run the [Colab notebook](https://colab.research.google.com/github/98-Anas/AKT26-LineShine/blob/main/week4-cuda-kernels/run_on_colab.ipynb) and paste the output below.
 
 ## Results
 
@@ -61,6 +64,10 @@ On Colab, start the notebook with **Runtime → Change runtime type → T4 GPU**
 | `./ger` (4000 × 2000) | to be measured | | | |
 | `./gemm 16 1000` | to be measured | | | |
 | `./gemm 32 1000` | to be measured | | | |
+
+## Study guide
+
+[docs/assignment-4.md](../docs/assignment-4.md) explains the GPU ideas behind both kernels (threads, warps, coalescing, shared memory, CUDA events), every design choice in our code, the expected performance, common mistakes and self-check questions.
 
 ## Course material
 

@@ -8,7 +8,7 @@
 | **Our notebook** | [week2-ai-methods/L2_Air_Quality_AI_Methods_Notebook_LineShine.ipynb](../week2-ai-methods/L2_Air_Quality_AI_Methods_Notebook_LineShine.ipynb) |
 | **Official brief** | Part B of the notebook itself (the organisers' task cells are kept as they were), plus the Homework 2 email. Slides and notes: [Session 2 in the links index](sessions-and-links.md#session-2--introduction-to-ai-methods) |
 
-**Contents:** [1. The task](#1-the-task) · [2. Requirements](#2-requirements) · [3. Our solution](#3-our-solution) · [4. Results](#4-results) · [5. Known limitations](#5-known-limitations) · [6. Learning outcomes](#6-learning-outcomes) · [7. Glossary](#7-glossary)
+**Contents:** [1. The task](#1-the-task) · [2. Requirements](#2-requirements) · [3. Our solution](#3-our-solution) · [4. Results](#4-results) · [5. Known limitations](#5-known-limitations) · [6. Learning outcomes](#6-learning-outcomes) · [7. How to study](#7-how-to-study-this-assignment) · [8. Common mistakes](#8-common-mistakes) · [9. Check yourself](#9-check-yourself) · [10. Further reading](#10-further-reading) · [11. Glossary](#11-glossary)
 
 ---
 
@@ -249,7 +249,65 @@ After this assignment you should be able to do the following.
 
 ---
 
-## 7. Glossary
+## 7. How to study this assignment
+
+1. **Watch the lecture and read the notes**: the recording, slides and detailed notes are listed under [Session 2](sessions-and-links.md#session-2--introduction-to-ai-methods).
+2. **Run Part A (demos A1–A8) and read every output.** Each demo is the small version of a Part B task: A2 → Task 1, A7 → Task 2, A4 → Task 3, A5 → Task 4, A6 and A8 → Task 5.
+3. **For each task, write down your prediction before you look at our result.** Which model will win the leaderboard? Will tuning help? Then compare with [section 3](#3-our-solution).
+4. **Re-run with one change**: a different `STEP`, another model in the zoo, a different cost ratio in Task 3. Seeing how the numbers react is the fastest way to understand them.
+5. **Read [section 5](#5-known-limitations)** to see how a real submission falls short of a brief, then test yourself with [section 9](#9-check-yourself).
+
+## 8. Common mistakes
+
+| Mistake | Why it is wrong | What to do instead |
+|---|---|---|
+| Calling the model with the lowest mean RMSE "the best" | When the fold-to-fold standard deviation is larger than the gap, the ranking is noise | Report mean ± sd and say when models are tied |
+| Tuning on the test year | The test score then measures how well you tuned to it, not how the model generalises | Tune inside the cross-validation folds; touch the test year once, at the end |
+| Keeping the 0.5 threshold for the alert | It assumes a missed unhealthy hour costs the same as a false alarm | Choose the threshold that minimises the expected cost (here 5 × misses + 1 × false alarms) |
+| Using accuracy for a rare event | Predicting "never unhealthy" can still score high accuracy | Precision, recall, F1 and ROC-AUC |
+| Choosing k for k-Means by eye | Different people pick different k | Use at least two criteria (silhouette, Davies–Bouldin, elbow) |
+| Feeding a cluster label built from PM2.5 back in as a feature | The label contains the answer: leakage | Build regime features only from information available at prediction time |
+| A forecast that never beats persistence | "Tomorrow equals today" is a strong baseline for pollution | Always report persistence next to your model |
+| Running more parallel workers than CPUs | Workers compete for the same cores, so it gets slower | Match `n_jobs` to the cores you have (Colab gave us 2) |
+
+## 9. Check yourself
+
+<details><summary>1. ExtraTrees scored 42.64 ± 8.58 and gradient boosting 42.81 ± 11.71. Which is better?</summary>
+
+Neither, statistically: the gap (0.17) is tiny next to the fold-to-fold spread (8–12). They are tied; choosing between them should rest on cost, stability or simplicity.
+</details>
+
+<details><summary>2. Tuning changed ExtraTrees from 42.64 to 42.73. What should you conclude?</summary>
+
+That tuning made no real difference: the change is far smaller than the standard deviation across folds. The default settings were already good, and the tuned ones were kept only because they are cheaper to fit.
+</details>
+
+<details><summary>3. Why did the cost-based threshold drop to 0.257?</summary>
+
+A missed unhealthy hour costs five times a false alarm, so it pays to raise the alarm earlier. Lowering the threshold catches more unhealthy hours (recall 0.945) at the price of more false alarms (precision 0.681).
+</details>
+
+<details><summary>4. What does back-propagation compute in the NumPy network?</summary>
+
+The gradient of the loss with respect to every weight, using the chain rule layer by layer from the output back to the input. Gradient descent then moves each weight a small step against its gradient.
+</details>
+
+<details><summary>5. Why must the test year be used only once?</summary>
+
+Every time you look at the test score and change something, information from the test year flows into your choices, and the score stops being an honest estimate of future performance.
+</details>
+
+## 10. Further reading
+
+- scikit-learn, [Cross-validation: evaluating estimator performance](https://scikit-learn.org/stable/modules/cross_validation.html), including time-series splits.
+- scikit-learn, [Tuning the hyper-parameters of an estimator](https://scikit-learn.org/stable/modules/grid_search.html): grid and randomised search.
+- scikit-learn, [Model evaluation: metrics and scoring](https://scikit-learn.org/stable/modules/model_evaluation.html): precision, recall, F1 and ROC-AUC.
+- scikit-learn, [Clustering](https://scikit-learn.org/stable/modules/clustering.html): k-Means, DBSCAN and the silhouette score.
+- Mitchell et al., [Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993), 2019: the idea behind the model card in Task 6.
+
+---
+
+## 11. Glossary
 
 | Term | Meaning |
 |---|---|

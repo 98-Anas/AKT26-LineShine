@@ -8,7 +8,7 @@
 | **Our notebook** | [week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb](../week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb) |
 | **Official brief** | [sessions/session-1-data-preprocessing/Assignment1/](../sessions/session-1-data-preprocessing/Assignment1/) |
 
-**Contents:** [1. The task](#1-the-task) · [2. Requirements](#2-requirements) · [3. Our solution](#3-our-solution) · [4. Results](#4-results) · [5. Learning outcomes](#5-learning-outcomes) · [6. Glossary](#6-glossary)
+**Contents:** [1. The task](#1-the-task) · [2. Requirements](#2-requirements) · [3. Our solution](#3-our-solution) · [4. Results](#4-results) · [5. Learning outcomes](#5-learning-outcomes) · [6. How to study](#6-how-to-study-this-assignment) · [7. Common mistakes](#7-common-mistakes) · [8. Check yourself](#8-check-yourself) · [9. Further reading](#9-further-reading) · [10. Glossary](#10-glossary)
 
 ---
 
@@ -273,7 +273,64 @@ After this assignment you should be able to do the following.
 
 ---
 
-## 6. Glossary
+## 6. How to study this assignment
+
+1. **Watch the lecture first.** The recording and slides are listed under [Session 1](sessions-and-links.md#session-1--data-quality--preprocessing); the detailed notes in [sessions/session-1-data-preprocessing/](../sessions/session-1-data-preprocessing/) follow the same order as the slides.
+2. **Read Part A of the notebook** (the organisers' guided demos) before Part B. Each demo introduces one tool that a task then uses.
+3. **Go task by task with this page open.** For each task, read the requirement in [section 2](#2-requirements), predict what you would do, then compare with [section 3](#3-our-solution) and the notebook cell.
+4. **Re-run the notebook yourself** (`uv run jupyter lab`, then Restart & Run All, about 6–10 minutes) and change one thing at a time: a different imputer, no Hampel filter, a random split instead of `TimeSeriesSplit`. Watching a number move teaches more than reading about it.
+5. **Finish with [section 8](#8-check-yourself)** and try to answer before opening each answer.
+
+## 7. Common mistakes
+
+| Mistake | Why it is wrong | What to do instead |
+|---|---|---|
+| Dropping every row with a missing value | Throws away most of the data and biases it toward calm weather, when sensors fail less | Measure the gaps, then impute with a method that fits the gap length |
+| Fitting the scaler or imputer on all the data before the split | The training step sees statistics from the validation and test years: **data leakage**, so the score is too optimistic | Put every preprocessing step inside a `Pipeline` that is fitted on the training fold only |
+| Random K-fold on time series | The model trains on hours *after* the ones it is tested on and learns from the future | `TimeSeriesSplit`, which always trains on the past |
+| Deleting every extreme value as an outlier | Real smog episodes are the most important events to predict | Check whether the extreme is city-wide (real) or at one station only (likely an error) |
+| Imputing the target (PM2.5) | The model then learns from values you invented | Drop rows with a missing target; impute only the inputs |
+| Using PM10 as an input | PM10 contains PM2.5, so it is almost the answer and is not available when the PM2.5 sensor is down | Leave it out, as the brief requires |
+| Reporting one metric for the whole city | Hides stations or seasons where the model fails | Break results down by station and season, as Task 6 does |
+
+## 8. Check yourself
+
+<details><summary>1. A station reports PM2.5 values about 1000 times larger than its neighbours. Which data-quality dimension is broken, and how would you detect it automatically?</summary>
+
+Validity or consistency of units (µg/m³ versus mg/m³ or ng/m³). Compare each station's median with the other stations' medians for the same hours; a ratio near a power of ten points to a unit error, which can then be rescaled.
+</details>
+
+<details><summary>2. Why does linear interpolation work for a 2-hour gap but not for a 24-hour gap?</summary>
+
+Pollution changes smoothly over a couple of hours, so a straight line between the neighbours is close to the truth. Over a day it follows a daily cycle and weather fronts, which a straight line can't follow; there, information from other stations at the same hour (for example KNN imputation) is better.
+</details>
+
+<details><summary>3. What exactly leaks if you standardise the features before splitting into folds?</summary>
+
+The mean and standard deviation are computed with the validation rows included, so the training step "knows" something about data it should never have seen. With a pipeline, the scaler is fitted on each training fold only.
+</details>
+
+<details><summary>4. Your cleaned model has RMSE 34.7 and the naive one 36.9 on the test year. Is that a real improvement?</summary>
+
+It is a 5.8% gain on untouched data, and all 12 stations improved, which makes it convincing. A single overall number could hide stations that got worse, so the per-station check matters as much as the headline.
+</details>
+
+<details><summary>5. Twelve stations are cleaned in parallel on 12 cores but the speed-up is only about 3×. Name two reasons.</summary>
+
+Starting worker processes and sending data to them costs time (overhead), and part of the job runs serially (loading and combining the data). Amdahl's law says the serial part caps the speed-up.
+</details>
+
+## 9. Further reading
+
+- scikit-learn, [Pipelines and composite estimators](https://scikit-learn.org/stable/modules/compose.html): why preprocessing belongs inside the pipeline.
+- scikit-learn, [Imputation of missing values](https://scikit-learn.org/stable/modules/impute.html): `SimpleImputer`, `KNNImputer` and `IterativeImputer`.
+- scikit-learn, [`TimeSeriesSplit`](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html): cross-validation for time-ordered data.
+- pandas, [Working with missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html): `isna`, `interpolate` and `fillna`.
+- More links by topic are in [learning-resources.md](learning-resources.md).
+
+---
+
+## 10. Glossary
 
 | Term | Meaning |
 |---|---|

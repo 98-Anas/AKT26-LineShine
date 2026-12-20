@@ -48,7 +48,26 @@ Sections are ordered by what you need first for the Week-1 assignment. ⏱ = rou
 | Dask | [Dask Tutorial](https://tutorial.dask.org/) | 2 h |
 | Speed-up, efficiency, Amdahl's law | [Wikipedia: Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law) | 20 min |
 
-## 7. Teamwork tooling
+## 7. Week 3: dense linear algebra and performance in Julia
+| Topic | Resource | ⏱ |
+|---|---|---|
+| Cholesky factorization | [Wikipedia: Cholesky decomposition](https://en.wikipedia.org/wiki/Cholesky_decomposition) | 20 min |
+| Multi-threading in Julia (`@spawn`, `@threads`, `@sync`) | [Julia manual: Multi-Threading](https://docs.julialang.org/en/v1/manual/multi-threading/) | 45 min |
+| Fast Julia code (`@inbounds`, `@simd`, allocations) | [Julia manual: Performance Tips](https://docs.julialang.org/en/v1/manual/performance-tips/) | 1 h |
+| BLAS and LAPACK from Julia | [Julia manual: Linear Algebra](https://docs.julialang.org/en/v1/stdlib/LinearAlgebra/) | 30 min |
+| Mixed-precision iterative refinement | [Wikipedia: Iterative refinement](https://en.wikipedia.org/wiki/Iterative_refinement) | 15 min |
+| Memory bandwidth benchmark | [STREAM benchmark](https://www.cs.virginia.edu/stream/) | 15 min |
+| Roofline model | [Williams, Waterman, Patterson: Roofline (CACM 2009)](https://doi.org/10.1145/1498765.1498785) | 45 min |
+
+## 8. Week 4: GPU programming with CUDA
+| Topic | Resource | ⏱ |
+|---|---|---|
+| Kernels, threads, blocks, memory | [NVIDIA: CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/) | ref |
+| Coalescing and shared memory | [NVIDIA: CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/) | 1 h |
+| cuBLAS (GER, strided batched GEMM) | [NVIDIA: cuBLAS documentation](https://docs.nvidia.com/cuda/cublas/) | ref |
+| A free GPU to practise on | [Google Colab](https://colab.research.google.com/) (Runtime → Change runtime type → T4 GPU) | — |
+
+## 9. Teamwork tooling
 | Topic | Resource | ⏱ |
 |---|---|---|
 | Git | [Pro Git book, ch. 1–3](https://git-scm.com/book/en/v2) | 2 h |
