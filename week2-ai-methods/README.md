@@ -15,6 +15,7 @@ Pick one AI method for two jobs, a virtual PM2.5 sensor and an unhealthy-air ale
 | File | What it is |
 |---|---|
 | [L2_Air_Quality_AI_Methods_Notebook_LineShine.ipynb](L2_Air_Quality_AI_Methods_Notebook_LineShine.ipynb) | **Our submission.** Part A (guided demos) and Part B (Tasks 1–6, model card, bonus), run on Google Colab |
+| [L2_Air_Quality_AI_Methods_Notebook_LineShine_cleaned_data_run.ipynb](L2_Air_Quality_AI_Methods_Notebook_LineShine_cleaned_data_run.ipynb) | **Extra run, not submitted.** The same notebook run on our cleaned Week 1 file, with its model card updated ([comparison](#extra-run-on-the-cleaned-week-1-data)) |
 
 ## Requirements checklist
 
@@ -29,9 +30,9 @@ Pick one AI method for two jobs, a virtual PM2.5 sensor and an unhealthy-air ale
 | Task 6 · One evaluation on the test year, model card with 3–5 conclusions (20) | ✓ |
 | Bonus A · speed-up study of the Task 2 search (+10) | ✓ |
 | Rules: same folds, preprocessing inside the pipeline, no PM10, test year used once | ✓ |
-| Train on our Week 1 file `beijing_clean_team1065.csv.gz` | ✗ raw data was used |
+| Train on our Week 1 file `beijing_clean_team1065.csv.gz` | ✗ in the submitted run (raw data was used); ✓ in the [extra run](#extra-run-on-the-cleaned-week-1-data) |
 
-## Results (from the saved run)
+## Results (submitted run)
 
 | What | Result |
 |---|---|
@@ -58,4 +59,19 @@ Check the line that starts with `Loaded` or `Using`:
 
 ## Known gap
 
-The saved run printed `Week-1 file not found`, so every number above comes from the raw training years. Re-running it on our cleaned file would change all the results and the model card, so it hasn't been redone without the team's agreement. Details and smaller gaps are in [docs/assignment-2.md](../docs/assignment-2.md#5-known-limitations).
+The submitted run printed `Week-1 file not found`, so the results above come from the raw training years. They are kept as submitted. Details and smaller gaps are in [docs/assignment-2.md](../docs/assignment-2.md#5-known-limitations).
+
+## Extra run on the cleaned Week 1 data
+
+On Dec 20, 2026 we ran the same notebook again with our Week 1 file as the training data, as the brief intended, and saved it as a separate notebook ([cleaned-data run](L2_Air_Quality_AI_Methods_Notebook_LineShine_cleaned_data_run.ipynb)). The code is unchanged and the test year is the same untouched UCI data.
+
+| What | Submitted run (raw training data) | Extra run (cleaned training data) |
+|---|---|---|
+| Virtual sensor, cross-validated RMSE | 42.73 ± 7.76 µg/m³ | **41.20 ± 6.72** µg/m³ |
+| Virtual sensor, test-year RMSE · R² | **37.60** µg/m³ · 0.793 | 39.32 µg/m³ · 0.774 |
+| Worst season (test RMSE) | Winter, 50.92 | Winter, 55.76 |
+| Alert model | Logistic regression, threshold 0.257 | Random forest, threshold 0.217 |
+| Alert on the test year: precision · recall · F1 | 0.686 · 0.940 · 0.793 | **0.705 · 0.954 · 0.811** |
+| 24-h forecast vs persistence | 6.4% better | 7.0% better |
+
+**What it means:** cleaning helped wherever the model is judged on training-period data (lower cross-validated error) and made the alert better on the test year. The virtual sensor, though, did slightly worse on the test year, mostly in winter. A likely reason is that the model now learns from cleaned, gap-filled inputs but is tested on the raw test year, so the two no longer look quite alike. Cleaning the test year's inputs the same way would be the fair next step.

@@ -45,7 +45,7 @@ New to the course? Go through the weeks in order, because Week 2 builds on Week 
 | 3 | **Cholesky Speed Run** | HPC | Make a slow matrix solver in Julia fast with threads, tiling, lower precision and BLAS, then explain the speed with a roofline | [week3-cholesky-julia/](week3-cholesky-julia/) | [assignment-3.md](docs/assignment-3.md) |
 | 4 | **CUDA: From Zero to Hero** | HPC | Write two GPU kernels in CUDA C++ (GER and batched GEMM) and compare them with NVIDIA's cuBLAS | [week4-cuda-kernels/](week4-cuda-kernels/) | [assignment-4.md](docs/assignment-4.md) |
 
-All four are done and run in full. One known gap: Week 2 trained on the raw data rather than on our cleaned Week 1 file ([details](week2-ai-methods/README.md#known-gap)). Session 5 (quantum computing for HPC) had no homework.
+All four are done and run in full. Week 2's submitted run trained on the raw data rather than on our cleaned Week 1 file; an [extra run on the cleaned data](week2-ai-methods/README.md#extra-run-on-the-cleaned-week-1-data) sits next to it for comparison. Session 5 (quantum computing for HPC) had no homework.
 
 ## Results at a glance
 

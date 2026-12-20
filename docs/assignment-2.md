@@ -191,7 +191,9 @@ To redo it on the cleaned data:
 2. Copy that file into `week2-ai-methods/` and run the Week 2 notebook from that folder, so it finds the file. It should then print `Using your Week-1 cleaned data`.
 3. Every number in the notebook's answers, the model card and this page would then need updating, because they would all change.
 
-This hasn't been done, because it changes results the team already submitted.
+The submitted results on this page are kept as they are. On Dec 20, 2026 we did this re-run as a separate notebook, so you can compare the two. In short, the cleaned data lowered the cross-validated error (41.20 vs 42.73 µg/m³) and improved the alert (recall 0.954, F1 0.811), but the virtual sensor's test-year RMSE rose slightly, from 37.60 to 39.32 µg/m³, mostly in winter. The full table and a likely explanation are in the [Week 2 README](../week2-ai-methods/README.md#extra-run-on-the-cleaned-week-1-data).
+
+**Study question:** why can cleaning the training data improve cross-validation but not the test score? (Hint: compare how the training years and the test year were each prepared.)
 
 ### Smaller gaps against the brief
 
