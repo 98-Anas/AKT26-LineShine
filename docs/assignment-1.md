@@ -6,7 +6,7 @@
 | **Due** | Sat, Oct 10 2026, 2:59 PM, Cairo time (Oct 9, 11:59 PM Anywhere-on-Earth) |
 | **Points** | 100 + 10 bonus |
 | **Our notebook** | [week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb](../week1-data-preprocessing/L1_Air_Quality_Data_Preprocessing_Notebook_LineShine.ipynb) |
-| **Official brief** | [sessions/session-1-data-preprocessing/Assignment1/](../sessions/session-1-data-preprocessing/Assignment1/) |
+| **Official brief** | `Assignment1/L1_Air_Quality_Assignment_Details.html` in the [Session 1 Drive folder](https://drive.google.com/drive/folders/1UbSlGNkFzRApEsgeJxrzjI6iCyIWXH3z) |
 
 **Contents:** [1. The task](#1-the-task) · [2. Requirements](#2-requirements) · [3. Our solution](#3-our-solution) · [4. Results](#4-results) · [5. Learning outcomes](#5-learning-outcomes) · [6. How to study](#6-how-to-study-this-assignment) · [7. Common mistakes](#7-common-mistakes) · [8. Check yourself](#8-check-yourself) · [9. Further reading](#9-further-reading) · [10. Glossary](#10-glossary)
 
@@ -275,7 +275,7 @@ After this assignment you should be able to do the following.
 
 ## 6. How to study this assignment
 
-1. **Watch the lecture first.** The recording and slides are listed under [Session 1](sessions-and-links.md#session-1--data-quality--preprocessing); the detailed notes in [sessions/session-1-data-preprocessing/](../sessions/session-1-data-preprocessing/) follow the same order as the slides.
+1. **Watch the lecture first.** The recording and slides are listed under [Session 1](sessions-and-links.md#session-1--data-quality--preprocessing); the detailed notes in the [Session 1 Drive folder](https://drive.google.com/drive/folders/1UbSlGNkFzRApEsgeJxrzjI6iCyIWXH3z) follow the same order as the slides.
 2. **Read Part A of the notebook** (the organisers' guided demos) before Part B. Each demo introduces one tool that a task then uses.
 3. **Go task by task with this page open.** For each task, read the requirement in [section 2](#2-requirements), predict what you would do, then compare with [section 3](#3-our-solution) and the notebook cell.
 4. **Re-run the notebook yourself** (`uv run jupyter lab`, then Restart & Run All, about 6–10 minutes) and change one thing at a time: a different imputer, no Hampel filter, a random split instead of `TimeSeriesSplit`. Watching a number move teaches more than reading about it.

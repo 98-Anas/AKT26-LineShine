@@ -88,7 +88,6 @@ AKT26-LineShine/
 ├── week4-cuda-kernels/         Week 4 CUDA programs: 3-ger/ and 4-gemm/, plus a Colab runner and GPU results
 ├── docs/                       A study guide per week, the sessions index and learning resources
 ├── data/raw/                   The Beijing air-quality dataset (12 station files) for Weeks 1 and 2
-├── sessions/                   Session 1 handouts from the organisers (brief, slides, notes)
 ├── tracker/                    Team task tracker for Excel and Notion, with a blank template
 ├── scripts/                    Helpers that rebuild the Week 1 notebook and the tracker
 ├── assets/                     The banner image

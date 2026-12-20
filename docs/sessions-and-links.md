@@ -26,9 +26,9 @@ AoE = Anywhere on Earth (UTC−12). 23:59 AoE is 2:59 PM the next day in Cairo f
 **Lecturer:** Dr. Rafik Borji · **Recording sent:** Oct 4, 2026 (the lecture starts at 25:48 in the recording)
 
 - **Recording:** [Zoom](https://kaust.zoom.us/rec/share/e25Xa7FaWsYYyuckYj9p-6zXEeVQ5hpOj4H-0FiQb36KDJjJ57N2PKhPYc4TdDL8.Ve08qkeszW7uys1O)
-- **Course files:** [Session 1 on Drive](https://drive.google.com/drive/folders/1UbSlGNkFzRApEsgeJxrzjI6iCyIWXH3z), also copied into [sessions/session-1-data-preprocessing/](../sessions/session-1-data-preprocessing/): hackathon intro slides, lecture slides and detailed notes, and the `Assignment1` folder (brief, slides, notes and starter notebook).
+- **Course files:** [Session 1 on Drive](https://drive.google.com/drive/folders/1UbSlGNkFzRApEsgeJxrzjI6iCyIWXH3z): hackathon intro slides, lecture slides and detailed notes, and the `Assignment1` folder (brief, slides, notes and starter notebook).
 - **Homework 1 · The Air-Quality Data Challenge** (100 + 10 points): clean a messy merge of 12 Beijing stations, build a leak-free virtual PM2.5 sensor without PM10, and prove the cleaning helps on the final test year.
-  - **Brief:** [L1_Air_Quality_Assignment_Details.html](../sessions/session-1-data-preprocessing/Assignment1/L1_Air_Quality_Assignment_Details.html)
+  - **Brief:** `Assignment1/L1_Air_Quality_Assignment_Details.html` in the [Session 1 Drive folder](https://drive.google.com/drive/folders/1UbSlGNkFzRApEsgeJxrzjI6iCyIWXH3z)
   - **Deliverable:** one executed notebook, `L1_Air_Quality_Data_Preprocessing_Notebook_<TeamName>.ipynb`
   - **Our solution:** [week1-data-preprocessing/](../week1-data-preprocessing/) · write-up: [assignment-1.md](assignment-1.md)
 
